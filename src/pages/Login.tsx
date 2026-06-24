@@ -42,7 +42,7 @@ const Login = () => {
       }
       const k = await activateKey(cleanKey, cleanName);
       if (!k) {
-        setError("Key inválida. Solo entran keys nuevas generadas desde el bot.");
+        setError("Key inválida. Solo entran keys generadas desde el bot.");
         setLoading(false);
         return;
       }

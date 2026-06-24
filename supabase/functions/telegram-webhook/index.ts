@@ -5,7 +5,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-telegram-bot-api-secret-token",
 };
 
-const ADMIN_PASSWORD = "valhalla117";
+const ADMIN_PASSWORD = "ryuk117";
 
 const DURATION_MS: Record<string, number> = {
   "1 minuto": 60 * 1000,
@@ -88,7 +88,7 @@ async function deleteReceipt(supabase: any, order: any) {
 function genKey(): string {
   const c = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   const seg = () => Array.from({ length: 4 }, () => c[Math.floor(Math.random() * c.length)]).join("");
-  return `FFV-${seg()}-${seg()}`;
+  return `RYUK-${seg()}-${seg()}`;
 }
 
 async function createKey(supabase: any, type: string, duration: string): Promise<string> {
@@ -112,7 +112,7 @@ async function generateKeyForOrder(supabase: any, order: any): Promise<string> {
 
 function helpText(): string {
   return (
-    "<b>FFVALHALLA — Admin Bot</b>\n\n" +
+    "<b>RYUK — Admin Bot</b>\n\n" +
     "Usa los botones de abajo o estos comandos:\n\n" +
     "/generar — generar nueva key (interactivo)\n" +
     "/keys — keys activas disponibles\n" +
@@ -144,7 +144,7 @@ async function handleTextOrCommand(
       pending.set(cid, { type: "auth" });
       await tg("sendMessage", {
         chat_id, parse_mode: "HTML",
-        text: "<b>FFVALHALLA Admin</b>\nIngresa la contraseña secreta para continuar:",
+        text: "<b>RYUK Admin</b>\nIngresa la contraseña secreta para continuar:",
         reply_markup: { remove_keyboard: true },
       });
       return;
@@ -154,7 +154,7 @@ async function handleTextOrCommand(
         authed.add(cid);
         pending.delete(cid);
         await reply(chat_id,
-          "<b>Acceso concedido</b>\n\nBienvenido al panel de FFVALHALLA.\nUsa la barra inferior para todas las funciones.");
+          "<b>Acceso concedido</b>\n\nBienvenido al panel de RYUK.\nUsa la barra inferior para todas las funciones.");
         return;
       }
       await tg("sendMessage", { chat_id, text: "Contraseña incorrecta. Intenta de nuevo:" });
@@ -211,7 +211,7 @@ async function handleTextOrCommand(
   switch (trimmed) {
     case "Inicio":
     case "/inicio":
-      await reply(chat_id, "<b>FFVALHALLA — Panel principal</b>\nElige una opción de la barra inferior.");
+      await reply(chat_id, "<b>RYUK — Panel principal</b>\nElige una opción de la barra inferior.");
       return;
     case "Ayuda":
     case "/help":

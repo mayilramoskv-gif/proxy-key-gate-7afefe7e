@@ -4,7 +4,7 @@ import VideoBackground from "@/components/VideoBackground";
 import VerifiedBadge from "@/components/VerifiedBadge";
 import { Shield, Lock, Fingerprint, User, KeyRound } from "lucide-react";
 import { activateKey, isUserBlocked } from "@/lib/keys";
-import avatarPointer from "@/assets/ffvalhalla-avatar.jpeg.asset.json";
+import avatarPointer from "@/assets/ryuk-avatar.jpeg.asset.json";
 
 const Login = () => {
   const [name, setName] = useState("");
@@ -42,7 +42,7 @@ const Login = () => {
       }
       const k = await activateKey(cleanKey, cleanName);
       if (!k) {
-        setError("Key inválida. Solo entran keys nuevas generadas desde el bot.");
+        setError("Key inválida. Solo entran keys generadas desde el bot.");
         setLoading(false);
         return;
       }
@@ -75,14 +75,14 @@ const Login = () => {
               }}
             >
               <div className="p-[2px] rounded-full bg-background">
-                <div className="w-24 h-24 rounded-full overflow-hidden">
-                  <img src={avatarPointer.url} alt="FFVALHALLA" className="w-full h-full object-cover" />
+                <div className="w-24 h-24 rounded-full overflow-hidden bg-black">
+                  <img src={avatarPointer.url} alt="RYUK" className="w-full h-full object-cover object-center" />
                 </div>
               </div>
             </div>
           </div>
           <div className="flex items-center gap-1.5 mb-1">
-            <h1 className="text-lg font-bold text-foreground tracking-tight">FFVALHALLA</h1>
+            <h1 className="text-lg font-bold text-foreground tracking-tight">RYUK</h1>
             <VerifiedBadge />
           </div>
           <p className="text-[10px] text-muted-foreground/70 tracking-widest uppercase">Secure Gateway v2.4</p>
@@ -137,7 +137,7 @@ const Login = () => {
               <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
               <input
                 type="text"
-                placeholder="FFV-XXXX-XXXX"
+                placeholder="RYUK-XXXX-XXXX"
                 value={key}
                 onChange={(e) => setKey(e.target.value.toUpperCase())}
                 autoComplete="off"

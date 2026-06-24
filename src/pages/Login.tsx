@@ -137,7 +137,7 @@ const Login = () => {
               <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
               <input
                 type="text"
-                placeholder="FFV-XXXX-XXXX"
+                placeholder="RYUK-XXXX-XXXX"
                 value={key}
                 onChange={(e) => setKey(e.target.value.toUpperCase())}
                 autoComplete="off"

@@ -16,50 +16,33 @@ interface Session {
   duration: string;
 }
 
-// Multiple deep links — try them in order; first that succeeds wins.
-const FREEFIRE_LINKS = [
-  "intent://launch/#Intent;package=com.dts.freefireth;end",
-  "intent://launch/#Intent;package=com.dts.freefiremax;end",
-  "freefireth://",
-  "freefiremax://",
-];
-
-const APPLE_STORE = "https://apps.apple.com/app/free-fire/id1300146617";
-const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.dts.freefireth";
-
+// Deep links directos — sin fallback a tiendas.
 function openFreeFire() {
   const ua = navigator.userAgent || "";
   const isIOS = /iPad|iPhone|iPod/.test(ua);
   const isAndroid = /Android/.test(ua);
 
   if (isIOS) {
-    const start = Date.now();
+    // Intentar esquemas nativos de Free Fire en iOS
     window.location.href = "freefireth://";
-    setTimeout(() => {
-      if (Date.now() - start < 1800 && document.visibilityState === "visible") {
-        window.location.href = APPLE_STORE;
-      }
-    }, 1500);
+    setTimeout(() => { window.location.href = "freefiremax://"; }, 400);
     return;
   }
 
   if (isAndroid) {
-    const start = Date.now();
-    try { window.location.href = FREEFIRE_LINKS[0]; } catch {}
+    // Intent explícito hacia el paquete de Free Fire — abre la app directamente
+    window.location.href = "intent://launch/#Intent;package=com.dts.freefireth;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
     setTimeout(() => {
-      if (Date.now() - start < 1800 && document.visibilityState === "visible") {
-        try { window.location.href = FREEFIRE_LINKS[2]; } catch {}
-        setTimeout(() => {
-          if (document.visibilityState === "visible") {
-            window.location.href = PLAY_STORE;
-          }
-        }, 1200);
-      }
-    }, 1200);
+      window.location.href = "intent://launch/#Intent;package=com.dts.freefiremax;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+    }, 400);
+    setTimeout(() => {
+      window.location.href = "freefireth://";
+    }, 800);
     return;
   }
 
-  window.open(PLAY_STORE, "_blank");
+  // Desktop: intentar igualmente el esquema
+  window.location.href = "freefireth://";
 }
 
 const ProxyConfig = () => {

@@ -140,7 +140,7 @@ export async function isUserBlocked(key: string): Promise<boolean> {
 export function generateKey(): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const segment = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-  return `PROXY-${segment()}-${segment()}`;
+  return `RYUK-${segment()}-${segment()}`;
 }
 
 export async function generateKeys(count: number, type: ProxyKey['type'], duration: string): Promise<ProxyKey[]> {

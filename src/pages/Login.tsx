@@ -75,8 +75,8 @@ const Login = () => {
               }}
             >
               <div className="p-[2px] rounded-full bg-background">
-                <div className="w-24 h-24 rounded-full overflow-hidden">
-                  <img src={avatarPointer.url} alt="FFVALHALLA" className="w-full h-full object-cover" />
+                <div className="w-24 h-24 rounded-full overflow-hidden bg-black">
+                  <img src={avatarPointer.url} alt="RYUK" className="w-full h-full object-cover object-center" />
                 </div>
               </div>
             </div>

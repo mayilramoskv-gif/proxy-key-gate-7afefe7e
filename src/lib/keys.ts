@@ -185,7 +185,7 @@ export async function validateKey(inputKey: string): Promise<ProxyKey | null> {
 
 export async function activateKey(inputKey: string, userName: string): Promise<ProxyKey | null> {
   const clean = inputKey.trim().toUpperCase();
-  if (!clean.startsWith('FFV-')) return null;
+  if (!clean) return null;
   const { data } = await supabase.from('proxy_keys').select('*').ilike('key', clean).eq('status', 'Activa').single();
   if (!data || !data.duration_ms || data.duration_ms <= 0) return null;
 
